@@ -10,7 +10,7 @@ import SecondaryImagesComp from "./SecondaryImagesComp";
 
 function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuantity, setIsSignedIn, isSignedIn, user, setUser, setIsStripeApproved, isStripeApproved }){
     
-    
+    const BACKEND_URL = import.meta.env.BACKEND_URL;
     const [NewListing, setNewListing] = useState({})
     const [listings, setListings] = useState([])
     const [newImgFile, setNewImgFile] = useState("");
@@ -31,7 +31,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
     
     const fetchImages = async () => {
             try {
-              const response = await fetch("https://api.martinsfeathersandfurs.com/load_images", { method: "GET"});
+              const response = await fetch(`${BACKEND_URL}/load_images`, { method: "GET"});
               const data = await response.json();
 
                console.log("load images return = " , data.img_url )
@@ -116,7 +116,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
       formData.append("secondary_image", imgfile )
       formData.append("id", id)
 
-      fetch('https://api.martinsfeathersandfurs.com/add_secondary_image', {
+      fetch(`${BACKEND_URL}/add_secondary_image`, {
         method: "POST",
         body: formData
 
@@ -151,7 +151,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
       }
       
       
-      fetch('https://api.martinsfeathersandfurs.com/remove_img' , {
+      fetch(`${BACKEND_URL}/remove_img` , {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(RemoveImgDto)
@@ -163,7 +163,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
       return resp.json()
       }).then(data => {
      
-      fetch('https://api.martinsfeathersandfurs.com/archive-stripe-product', {
+      fetch(`${BACKEND_URL}/archive-stripe-product`, {
       method: "POST",
       headers: {
         "content-type" : "application/json"
@@ -199,13 +199,15 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
     useEffect(() => {
 
-      console.log(document.cookie)
+      console.log("COOKIES : ",  document.cookie)
       const cookies = document.cookie.split("; ")
       console.log(cookies)
       let username = ""
       let cart = []
       let stripe_approved = false
       let role = ""
+
+
 
       cookies.forEach(cookie => {
 
@@ -219,8 +221,13 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
       username = cookie.substring(9)
       }
 
+      
+
       if(cookie.startsWith("cart=")) {
+        
+        if(cookie.substring(5) != undefined) {
       cart = JSON.parse(cookie.substring(5))
+        }
       }
 
       if(cookie.startsWith("stripe_approved=")){
@@ -288,7 +295,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
         formData.append("file", newImgFile)
         formData.append("newListing", JSON.stringify(NewListing))
 
-        fetch('https://api.martinsfeathersandfurs.com/uploadlisting', {
+        fetch(`${BACKEND_URL}/uploadlisting`, {
             method: "POST",
             body: formData
         }).then(resp => {
@@ -317,7 +324,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
           }
 
 
-           fetch('https://api.martinsfeathersandfurs.com/create-new-stripe-product', {
+           fetch(`${BACKEND_URL}/create-new-stripe-product`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
@@ -332,7 +339,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
           }).then(data => {
             console.log("stripe product created succesfully: " , JSON.stringify(data))
 
-            fetch('https://api.martinsfeathersandfurs.com/add_stripeID_db_entry' , {
+            fetch(`${BACKEND_URL}/add_stripeID_db_entry` , {
               method: "POST",
               headers: {
               "Content-Type": "application/json"
@@ -370,7 +377,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
          }
 
        
-        fetch('https://api.martinsfeathersandfurs.com/UpdateCart', {
+        fetch(`${BACKEND_URL}/UpdateCart`, {
           method: "POST",
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify(body)

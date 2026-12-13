@@ -79,7 +79,7 @@ function handleSubmit(event) {
         
 
         
-        fetch(`http://127.0.0.1:8000/check_verification_code/${JSON.stringify(OTVCPair)}`)
+        fetch(`https://api.martinsfeathersandfurs.com/check_verification_code/${JSON.stringify(OTVCPair)}`)
         .then(resp => {
             if(!resp.ok) {
                 throw new Error(resp.status)
