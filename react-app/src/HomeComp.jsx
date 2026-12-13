@@ -225,9 +225,13 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
       if(cookie.startsWith("cart=")) {
         
-        if(cookie.substring(5) != undefined) {
-      cart = JSON.parse(cookie.substring(5))
+        if(cookie != "cart=undefined") {
+
+            cart = JSON.parse(cookie.substring(5))
+          
         }
+    
+        
       }
 
       if(cookie.startsWith("stripe_approved=")){
