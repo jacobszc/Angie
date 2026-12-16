@@ -7,7 +7,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
       
      const [forgotPassword, setForgotPassword] = useState(false)
      const SITEKEY = "0x4AAAAAAGOFCFHG4txRAJDb";
-     const BACKEND_URL = import.meta.env.BACKEND_URL;
+     const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
      function handleForgotpassword() {
       
         setForgotPassword(true)
