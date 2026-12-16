@@ -13,7 +13,7 @@ function ForgotPasswordComp() {
 
     event.preventDefault()
 
-   console.log(event.target)
+   
 
 
    const forgotPassDto = {
@@ -33,7 +33,7 @@ function ForgotPasswordComp() {
     if(!data.success_status) {
       return
     }
-    console.log("made it into retrun from verfiy user and now well fetch send pass reset")
+    
    }).catch(err => {
     console.log(err)
     return  /// leave function as to not allow password reset
@@ -47,8 +47,8 @@ function ForgotPasswordComp() {
     }
       return resp.json()
    }).then(data => {
-    console.log("made it into retrun from send pass reset")
-    console.log(data)
+    // console.log("made it into retrun from send pass reset")
+    // console.log(data)
    }).catch(err => {
     console.log(err)
    })

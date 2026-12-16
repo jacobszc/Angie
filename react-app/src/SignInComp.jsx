@@ -21,9 +21,9 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
         const form = event.target;
         const username = form.username.value;
         const password = form.password.value;
-         console.log(form);
+        
         const token = form.elements["cf-turnstile-response"]?.value ?? NO_TURNSTILE;
-        console.log(token);
+       
         const sitekey = SITEKEY;
         const formData = new FormData()
         formData.append("username", username)
@@ -86,7 +86,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
             setUser(username)
             setIsSignedIn(true)
             setCart(data.cart) //////////////////////////// <------
-            console.log("stripe arroved ===> ", data.stripe_approved )
+            // console.log("stripe arroved ===> ", data.stripe_approved )
             setIsStripeApproved(data.stripe_approved)
             setCartQuantity(data.cart.length)
             console.log("succesful log in! username set to: ", username)
@@ -94,7 +94,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
             
         }
            
-          console.log("cookies = ", document.cookie)
+        //   console.log("cookies = ", document.cookie)
         }
 
         catch(err) {

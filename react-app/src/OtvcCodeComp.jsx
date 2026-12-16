@@ -25,7 +25,7 @@ function OtvcCodeComp({setSendNewOtvc, setOtvc, otvc,  setOtvcVerfied, setIsEnte
 
         resendButton.disabled = true
 
-        console.log("-----++++----", resendButton)
+        
 
         
 
@@ -77,7 +77,7 @@ function handleSubmit(event) {
 
         }
 
-        console.log(typeof(otvc) , typeof(userSubmittedOTVC))
+        // console.log(typeof(otvc) , typeof(userSubmittedOTVC))
 
         
 
@@ -91,7 +91,7 @@ function handleSubmit(event) {
         }).then(data => {
             if(data.verified === true) {
 
-                console.log("treterte",data)
+                
                  setOtvcVerfied(true)
                  setIsEnteringVerificationCode(false)
                 

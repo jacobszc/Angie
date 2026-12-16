@@ -24,7 +24,7 @@ function SecondaryImagesComp({listingForWhichTodisplaySecondaries, setDisplaying
        
        event.target.style.inset = 0;
 
-      console.log(event.target)
+     
 
       
 

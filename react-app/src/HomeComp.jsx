@@ -34,7 +34,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
               const response = await fetch(`${BACKEND_URL}/load_images`, { method: "GET"});
               const data = await response.json();
 
-               console.log("load images return = " , data.img_url )
+               
                setListings(data) // <---- going to grab objects from backend now rather than string
              
             }
@@ -48,7 +48,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
     function handleClickShowSecondary(listing) {
        console.log("clickerooni")
       
-       console.log(listing)
+      
        setListingForWhichTodisplaySecondaries(listing)
        setDisplayingSecondaries(true)
      
@@ -104,7 +104,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
     function dropHandlerSecondaryImage(event, listing){
       event.preventDefault();
 
-      console.log("dopped!!!!")
+      
 
       if(!isadmin) {
         return
@@ -127,7 +127,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
         return resp.json()
       }).then(data => {
 
-        console.log(data)
+        // console.log(data)
 
         fetchImages() /// we updated the bicket and db so all we need to do is re fetch and well have all updates images loaded into state
 
@@ -143,7 +143,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
     function removeListing(listing) {
 
-      console.log("this is the lsiting" , listing)
+      // console.log("this is the lsiting" , listing)
       
       const RemoveImgDto = {
         id: listing.id,
@@ -178,12 +178,12 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
         return resp.text()
 
     }).then(data => {
-      console.log(data)
+     
     }).catch(err => {
       console.log(err)
     })
 
-    console.log("here it is!" , data)
+    
     }).catch(err => {
 
         console.log(err)
@@ -199,9 +199,9 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
     useEffect(() => {
 
-      console.log("COOKIES : ",  document.cookie)
+      // console.log("COOKIES : ",  document.cookie)
       const cookies = document.cookie.split("; ")
-      console.log(cookies)
+      // console.log(cookies)
       let username = ""
       let cart = []
       let stripe_approved = false
@@ -344,7 +344,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
             return resp.json()
           }).then(data => {
-            console.log("stripe product created succesfully: " , JSON.stringify(data))
+            // console.log("stripe product created succesfully: " , JSON.stringify(data))
 
             fetch(`${BACKEND_URL}/add_stripeID_db_entry` , {
               method: "POST",
@@ -360,7 +360,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
               return resp.text()
             }).then(data => {
-              console.log(data)
+             
             }).catch(err => {
               console.log(err)
             })

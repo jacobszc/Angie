@@ -36,7 +36,7 @@ function ContactUsComp({setIsSendingMessage}) {
 
             return resp.text()
         }).then(data => {
-            console.log(data)
+            // console.log(data)
         }).catch(err=> {
             console.log(err)
         })
@@ -44,7 +44,7 @@ function ContactUsComp({setIsSendingMessage}) {
 
          
          console.log(formData.get("message"))
-         setIsRequesting(false)
+         setIsSendingMessage(false)
     }
 
 return (

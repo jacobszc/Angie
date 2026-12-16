@@ -36,7 +36,7 @@ function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
              return resp.json()
             
         }).then(data => {
-             console.log("stripe returned data --->" , data)
+            //  console.log("stripe returned data --->" , data)
             data.client_secret
             setClientSecret(data.client_secret)
             setSessionId(data.session_id)

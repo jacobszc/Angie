@@ -13,9 +13,9 @@ function FilterComp({setIsFiltering, setFilter, filter, DEFAULT_FILTER}) {
   
   function translateSessionStorageString(currentRef) {
 
-    console.log("translateSessionStorageString called!")
+    
 
-    console.log(currentRef)
+    // console.log(currentRef)
 
     //check session storage for ke with currentRef.name and translate string value to boolean
 
@@ -49,7 +49,7 @@ function FilterComp({setIsFiltering, setFilter, filter, DEFAULT_FILTER}) {
       }
     }
 
-    console.log("filter im sending back: " , returnFilter)
+    // console.log("filter im sending back: " , returnFilter)
 
     setFilter(returnFilter)
 

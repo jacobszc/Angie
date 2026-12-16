@@ -28,7 +28,7 @@ function EnterCaptionComp({setHasDroppedImg, setNewListing}) {
 
     
 
-      console.log(NewListingDto)
+      // console.log(NewListingDto)
      setNewListing(NewListingDto)
     setHasDroppedImg(false) // this is to make comp de render each tome caption is entered
 

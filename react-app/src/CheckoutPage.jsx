@@ -16,13 +16,7 @@ function CheckoutPage({setIsInCheckoutSession , stripePromise, clientSecret, set
 
   async function onConfirm(event)  {
    
-console.log("ON CONFIRM FIRED");
-    // somewhere here well updat the cart and clear the cart state
-    
-
-    
-      
-   await checkoutState.checkout.confirm({formConfirmEvent : event})
+    await checkoutState.checkout.confirm({formConfirmEvent : event})
 
    setSessionIdForPayConfirm(checkoutState.checkout.id)
     console.log("setSessionIdForPayConfirm() called and set to ", checkoutState.checkout.id )

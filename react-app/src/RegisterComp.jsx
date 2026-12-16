@@ -31,7 +31,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
        formData.append("email", newUserData.current[1])
        formData.append("password", newUserData.current[2])
        
-       console.log(newUserData.current[0])
+    //    console.log(newUserData.current[0])
     
      fetch(`${BACKEND_URL}/Register`, {
         method: "POST",
@@ -42,7 +42,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
         }
         return resp.text()
      }).then(data => {
-        console.log(data)
+        // console.log(data)
      }).catch(err => {
         console.log(err)
         return false
@@ -102,7 +102,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
         })
         .then(data => {
 
-             console.log("email success status : ", data.success_status)
+            //  console.log("email success status : ", data.success_status)
             
               return data.success_status
         
@@ -135,13 +135,13 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
            
             
            if(username.length < 8) {
-            console.log("username is: ",  username.length , " characters which is not valid!")
+             console.log("username is: ",  username.length , " characters which is not valid!")
             setIsValidUserName(false)
             return false
            }
 
 
-           console.log("username is: ",  username.length , " characters which is valid!")
+        //    console.log("username is: ",  username.length , " characters which is valid!")
            return true
          
         } 
@@ -349,13 +349,13 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
 
         
             console.log("setting state username to: " , newUserData.current[0])
-            setUser(newUserData.current[0])
+            // setUser(newUserData.current[0])
             setIsSignedIn(true)
             //setCart(data.cart) //////////////////////////// <------ new user shouldnt have cart
             
             //setIsStripeApproved(data.stripe_approved)
             //setCartQuantity(data.cart.length)
-            console.log("succesful log in! username set to: ", newUserData.current[0] )
+            // console.log("succesful log in! username set to: ", newUserData.current[0] )
            // setSigningIn(false)
             
         
