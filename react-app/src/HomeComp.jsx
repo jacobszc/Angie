@@ -447,7 +447,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
            
         <div className = "listing-container">
           
-            <button className ="filter-button" onClick = {() => setIsFiltering(true)}>filter -|-</button>
+            {/* <button className ="filter-button" onClick = {() => setIsFiltering(true)}>filter -|-</button> */}
             {(listings.length > 0) ? listings.map((listing) => (
                 (filter.includes(listing.type)) &&
               
