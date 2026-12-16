@@ -20,7 +20,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
         const form = event.target;
         const username = form.username.value;
         const password = form.password.value;
-        console.log(password)
+       
         const token = form.elements.namedItem("cf-turnstile-response").value;
         console.log(token);
         const sitekey = SITEKEY;
@@ -29,13 +29,15 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
         formData.append("password", password)
         formData.append("sitekey", sitekey)
         formData.append("token", token)
-        console.log(username, " ", password)
+       
 
 
         const SignIn = async () => {
+
+            console.log(BACKEND_URL)
         
         try{
-          const resp = await fetch(`https://api.martinsfeathersandfurs.com/SignIn` , {
+          const resp = await fetch(`${BACKEND_URL}/SignIn` , {
             method: "POST",
             body: formData
           })
