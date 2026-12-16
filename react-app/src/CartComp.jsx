@@ -7,7 +7,7 @@ import {loadStripe} from '@stripe/stripe-js';
 
 
 const stripePromise = loadStripe("pk_test_51Tq0KLIzoQjAE2P1MjdVZGTQeIAmreDfONebl1B8GIEHeWnv3ZjUXOFsVl9LykZqWf4RxBMrsem92jFmYSD6m7lD00qe70z0yV") 
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
 
@@ -22,7 +22,7 @@ function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
             cart: cart
          }
 
-        fetch("https://api.martinsfeathersandfurs.com/create-checkout-session", {
+        fetch(`${BACKEND_URL}/create-checkout-session`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body:JSON.stringify(body)
@@ -51,7 +51,7 @@ function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
 
      async function handleCheckoutComplete() {
          const response = await fetch(
-        `https://api.martinsfeathersandfurs.com/checkout-status/${sessionId}`
+        `${BACKEND_URL}/${sessionId}`
     );
 
     const data = await response.json();

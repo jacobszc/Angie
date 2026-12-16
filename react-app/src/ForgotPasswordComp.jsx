@@ -4,6 +4,8 @@ function ForgotPasswordComp() {
 
   function handleSendPasswordReset(event) {
 
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
     //1.) verify username and exist in db together *done*
     //2.) send otvc to email
     //3.) if verifed present reset password comp
@@ -20,7 +22,7 @@ function ForgotPasswordComp() {
    }
 
 
-   fetch(`https://api.martinsfeathersandfurs.com/verify_user/${JSON.stringify(forgotPassDto)}`)
+   fetch(`${BACKEND_URL}/${JSON.stringify(forgotPassDto)}`)
    .then(resp => {
     if(!resp.ok) {
         throw new Error(resp.status)
@@ -38,7 +40,7 @@ function ForgotPasswordComp() {
    })
 
 //////////////////////////////////////////////////////////////////////
-   fetch(`https://api.martinsfeathersandfurs.com/${JSON.stringify(forgotPassDto)}`)
+   fetch(`${BACKEND_URL}/${JSON.stringify(forgotPassDto)}`)
    .then(resp => {
     if(!resp.ok) {
         throw new Error(resp.status)

@@ -1,7 +1,10 @@
 import "./styles/OtvcCodeComp.css"
-import { useState, useRef, use } from "react";
+import { useState, useRef  } from "react";
 import sendEmailVerificationCode from "./utils/otvc";
 function OtvcCodeComp({setSendNewOtvc, setOtvc, otvc,  setOtvcVerfied, setIsEnteringVerificationCode, currentEmail}) {
+    
+    
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
     const [digit, setDigit] = useState('');
      const input1 = useRef(null);
      const input2 = useRef(null);
@@ -79,7 +82,7 @@ function handleSubmit(event) {
         
 
         
-        fetch(`https://api.martinsfeathersandfurs.com/check_verification_code/${JSON.stringify(OTVCPair)}`)
+        fetch(`${BACKEND_URL}/check_verification_code/${JSON.stringify(OTVCPair)}`)
         .then(resp => {
             if(!resp.ok) {
                 throw new Error(resp.status)

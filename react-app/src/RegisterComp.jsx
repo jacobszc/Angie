@@ -21,6 +21,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
     const firstRender = useRef(true)
     const RegisterNewUserNameInvalid = useRef(false)
     const RegisterNewEmailInvalid = useRef(false)
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 /////////////////////////////////////////////////////////////////////////////////////////
 
     async function RegisterNewUser() {
@@ -32,7 +33,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
        
        console.log(newUserData.current[0])
     
-     fetch('https://api.martinsfeathersandfurs.com/Register', {
+     fetch(`${BACKEND_URL}/Register`, {
         method: "POST",
         body: formData
      }).then(resp => {
@@ -60,7 +61,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
          
     
 
-        return fetch(`https://api.martinsfeathersandfurs.com/check_if_username_avalible/${username}`)
+        return fetch(`${BACKEND_URL}/check_if_username_avalible/${username}`)
         .then(resp => {
              if(!resp.ok) {
              throw new Error(resp.status)
@@ -92,7 +93,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
          async function CheckIfEmailAvalible(email) {
          
 
-        return fetch(`https://api.martinsfeathersandfurs.com/check_if_email_avalible/${email}`)
+        return fetch(`${BACKEND_URL}/check_if_email_avalible/${email}`)
         .then(resp => {
              if(!resp.ok) {
              throw new Error(resp.status)
@@ -320,7 +321,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
         formData.append("username", newUserData.current[0])
         formData.append("password", newUserData.current[2])
 
-        await fetch( "https://api.martinsfeathersandfurs.com/SignIn", {
+        await fetch( `${BACKEND_URL}/SignIn`, {
             method: "POST",
             body: formData
             
@@ -421,7 +422,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
                     type="text"
                     maxLength="10"
                     name="username"
-                    value = "newtestnam"
+                   
                     className="username-input"
                     placeholder= {isValidUserName ? "username...." : "invalid username..."}
                          
@@ -439,7 +440,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
                         <input
                             type = {showPassword ? "text" : "password"}
                             name="password"
-                            value = "Volgin2300!"
+                           
                              autoComplete="off"
                             className="password-input"
                             placeholder="password...."
@@ -473,7 +474,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
                 <input
                      type = {showConfirmPassword ? "text" : "password"}
                     name="confirmpassword"
-                    value = "Volgin2300!"
+                    
                     className="confirm-password-input"
                     placeholder="confirm password"
                    
@@ -493,7 +494,7 @@ function RegisterComp({setIsRegistering, setUser, setIsSignedIn}) {
             <input
             type = "text"
             name = "email"
-            value = "jacobms23@outlook.com"
+           
             className="email-input"
             placeholder= {isValidEmail ?"enter email" : "invalid email..."} 
             

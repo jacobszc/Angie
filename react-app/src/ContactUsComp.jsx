@@ -2,6 +2,7 @@ import "./styles/ContactUsComp.css"
 import monkey from "./assets/monkey.png"
 function ContactUsComp({setIsSendingMessage}) {
     
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
     function handleSubmit(event) {
 
@@ -25,7 +26,7 @@ function ContactUsComp({setIsSendingMessage}) {
         formData.append("message" , message)
 
 
-        fetch("https://api.martinsfeathersandfurs.com/SubmitContact", {
+        fetch(`${BACKEND_URL}/SubmitContact`, {
             method : "POST",
             body: formData
         }).then(resp => {

@@ -317,6 +317,9 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
            console.log(err)
          })
 
+
+         fetchImages()
+
     }, [NewListing])
       
 
