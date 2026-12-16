@@ -10,7 +10,7 @@ import SecondaryImagesComp from "./SecondaryImagesComp";
 
 function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuantity, setIsSignedIn, isSignedIn, user, setUser, setIsStripeApproved, isStripeApproved }){
     
-    const BACKEND_URL = import.meta.env.BACKEND_URL;
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
     const [NewListing, setNewListing] = useState({})
     const [listings, setListings] = useState([])
     const [newImgFile, setNewImgFile] = useState("");
