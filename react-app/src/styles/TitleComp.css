@@ -53,12 +53,12 @@
      font-weight: 900;
      font-style: italic;
      isolation: isolate;
-     font-size: 50px;
+     font-size: 2rem;
      border-radius: 10px;
     position: absolute;
     width: 70%;
     height: 30%;
-   background-image: linear-gradient(to right, #000000, #000000, #f0f5ee, #fafcfa, #ffffff);
+   background-image: linear-gradient(to right, #f8c097, #d4968d, #a47481, #6e576b, #3f3c4a, #363f53, #254459, #00495b, #007584, #00a394, #00d18a, #5ffb65);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -67,10 +67,7 @@
    
 }
 
-.title-text:: {
 
-    background-image: linear-gradient(to right, #f8c097, #d4968d, #a47481, #6e576b, #3f3c4a, #363f53, #254459, #00495b, #007584, #00a394, #00d18a, #5ffb65);
-}
 
 
 

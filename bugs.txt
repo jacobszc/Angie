@@ -2,3 +2,8 @@
 as in it was recently uploaded, it will cause it to be added again
 
 2. confirm passwor dnot proerly leaving function if the passwrods dont match
+
+
+3. cart updated correctly after stripe checkout but listing still exists.
+
+4. listing doesnt splay right away when dragged and dropped
