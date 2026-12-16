@@ -21,24 +21,29 @@ supabase_client = SupaBaseClient()
 @router.post("/SignIn")
 def SignIn(username: str = Form(...), password: str = Form(...), sitekey: str = Form(...), token : str = Form(...) ):
 
-    resp = validate_turnstile(token, os.getenv("CLOUDFLARE_TURNSTYLE_SECRET_KEY"), None)
+   
+        
 
+    
+    if token != "Turnstile-none":
+         resp = validate_turnstile(token, os.getenv("CLOUDFLARE_TURNSTYLE_SECRET_KEY"), None)
+         
     
        
      
-    if resp['success']:
+         if resp['success']:
         # Valid token - process form
            validation = {'status': 'success', 'message': 'Form submitted successfully'}
-    else:
+         else:
         # Invalid token - reject submission
            validation = {
             'status': 'error',
             'message': 'Verification failed',
             'errors': resp['error-codes']
         }
-           return validation
+           return validation ### this only fires if validation fails bercuase we dont need to check the rest
      
-     
+    
      
     print(username)
     print(password)

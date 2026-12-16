@@ -8,6 +8,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
      const [forgotPassword, setForgotPassword] = useState(false)
      const SITEKEY = "0x4AAAAAAGOFCFHG4txRAJDb";
      const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+     const NO_TURNSTILE = "Turnstile-none"
      function handleForgotpassword() {
       
         setForgotPassword(true)
@@ -20,21 +21,21 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
         const form = event.target;
         const username = form.username.value;
         const password = form.password.value;
-       
-        const token = form.elements.namedItem("cf-turnstile-response").value;
+         console.log(form);
+        const token = form.elements["cf-turnstile-response"]?.value ?? NO_TURNSTILE;
         console.log(token);
         const sitekey = SITEKEY;
         const formData = new FormData()
         formData.append("username", username)
         formData.append("password", password)
         formData.append("sitekey", sitekey)
-        formData.append("token", token)
+        if(token){formData.append("token", token)}
        
 
 
         const SignIn = async () => {
 
-            console.log(BACKEND_URL)
+            
         
         try{
           const resp = await fetch(`${BACKEND_URL}/SignIn` , {
@@ -42,15 +43,17 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
             body: formData
           })
 
+           
+
           const data = await resp.json()
 
-          
+          if(Object.hasOwn(data, 'status')) {
 
           if(data.status === 'error'){
 
             throw new Error(`cloudflare ${data.message} ${data.errors}`)
           }
-
+        }
           
            
           document.cookie = `username=${data.username}`
@@ -59,7 +62,7 @@ function SignInComp({setIsAdmin, setSigningIn, setUser, setIsSignedIn, cart,  se
           document.cookie = `role=${data.role}`
  
           if(!resp.ok) {
-            throw new Error("error caught: ",resp.stauts)
+            throw new Error("error caught: ",resp.status)
           }
 
 
