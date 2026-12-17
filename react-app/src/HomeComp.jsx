@@ -15,7 +15,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
     const [listings, setListings] = useState([])
     const [newImgFile, setNewImgFile] = useState("");
     const [newStripeListing, setNewStripeListing] = useState({})
-    const [listingForWhichTodisplaySecondaries, setListingForWhichTodisplaySecondaries] = useState({})
+    const [listingForWhichTodisplaySecondaries, setListingForWhichTodisplaySecondaries] = useState(null)
     const buttonRef = useRef(null);
     const hasRun = useRef(false)
     const firstRenderForUploadImages = useRef(true);
@@ -45,12 +45,11 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
             } 
     
     
-    function handleClickShowSecondary(listing) {
+     function handleClickShowSecondary(listing) {
        console.log("clickerooni")
       
       
-       setListingForWhichTodisplaySecondaries(listing)
-       setDisplayingSecondaries(true)
+      
      
     
     }
@@ -65,15 +64,35 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
 
   } 
 
+    function mouseOverHandler(listing) {
+     
+
+     
+
+
+      setListingForWhichTodisplaySecondaries(listing)
+      setDisplayingSecondaries(true)
+
+    }
+
+
+    function mouseLeaveHandler() {
+
+       setListingForWhichTodisplaySecondaries(null)
+      setDisplayingSecondaries(false)
+
+
+    }
+
+
     function dragOverHandler(event) {
-      event.preventDefault();
+
+      event.preventDefault()
+
+       console.log("dragging over!")
 
       const comp = document.getElementById("drop-zone")
-
-      
-
       comp.style.backgroundColor = "green"
-
     }
 
     function leaveDragHandler(event) {
@@ -101,12 +120,9 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
     
     } 
 
-    function dropHandlerSecondaryImage(event, listing){
-      event.preventDefault();
-
-      
-
-      if(!isadmin) {
+    function dropHandlerSecondaryImage(listing){
+     console.log("2ndary img dropped")
+   if(!isadmin) {
         return
       }
       const imgfile = event.dataTransfer.files[0];
@@ -461,7 +477,7 @@ function HomeComp({setIsAdmin, isadmin, setCart, cart, setCartQuantity, cartQuan
                   </div>
               
                   
-                  <div  ref ={ListingDivRef} className ="listing-img-container" onClick={() => handleClickShowSecondary(listing)}  onDrop = {() => dropHandlerSecondaryImage(event, listing)} onDragOver={dragOverHandler}  > 
+                  <div  ref ={ListingDivRef} className ="listing-img-container" onClick={() => handleClickShowSecondary(listing)}  onDrop = {() => dropHandlerSecondaryImage(listing)} onMouseEnter={() => mouseOverHandler(listing)} onMouseLeave={() => mouseLeaveHandler(listing)}  > 
                  
                     <img
                     

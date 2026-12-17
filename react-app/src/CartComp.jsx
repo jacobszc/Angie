@@ -18,6 +18,12 @@ function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
     
     function handleCheckout() {
 
+
+        if(cart.length == 0) {
+            console.log("cant checkout if cart id empty!")
+            return
+        }
+
         const body = {
             cart: cart
          }
@@ -46,6 +52,13 @@ function CartComp({setIsInCart, setCart, cart, setCartQuantity, cartQuantity}) {
         }).catch(err => {
             console.log(err)
         })
+    }
+
+    function handleExitCheckout() {
+
+        setIsInCheckoutSession(false)
+
+
     }
 
 
@@ -105,6 +118,10 @@ return (
 
             {isInCheckoutSession ? (
 
+              <>
+
+              <button className = "exit-button" onClick={() => {handleExitCheckout()}}>x</button>
+
                 <EmbeddedCheckoutProvider
                     stripe={stripePromise}
                     options={{ clientSecret,
@@ -113,7 +130,7 @@ return (
                 >
                     <EmbeddedCheckout />
                 </EmbeddedCheckoutProvider>
-
+</>
             ) : (
 
                 <>

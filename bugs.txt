@@ -7,3 +7,8 @@ as in it was recently uploaded, it will cause it to be added again
 3. cart updated correctly after stripe checkout but listing still exists.
 
 4. listing doesnt splay right away when dragged and dropped
+
+
+5. can enter cart if not singed in (resolved)
+
+6. cant exit checkout session after entering
